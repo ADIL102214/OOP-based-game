@@ -47,10 +47,14 @@ public class Enemy {
     }
 
     boolean hit(Bullet bullet) {
-        Rectangle enemyRect = new Rectangle(x, y, width, height);
+        Rectangle enemyRect = new Rectangle(x, y, width*0.65f, height);
         Rectangle bulletRect = new Rectangle(bullet.getX(), bullet.getY(), 10, 10);
         if (enemyRect.overlaps(bulletRect)) {
-            takeDamage(40);
+            if (bullet.getY() > y + height*0.7f) {
+                takeDamage(60);
+            }else{
+                takeDamage(40);
+            }
             return true;
         }
         return false;
