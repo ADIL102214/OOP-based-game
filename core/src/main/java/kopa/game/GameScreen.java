@@ -42,6 +42,9 @@ public class GameScreen extends ScreenAdapter{
             weapon.shoot();
         }
         fireTimer -= delta*1.5f;
+        for (Bullet bullet : bullets) {
+            bullet.update(delta);
+        }
         bullets.removeIf(b -> b.isOffScreen());
         if(Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.A)){
             soldier.aimUp(delta);
@@ -55,6 +58,10 @@ public class GameScreen extends ScreenAdapter{
         for(Enemy enemy : enemies){
             enemy.update(delta);
         }
+        for(Enemy enemy : enemies){
+            bullets.removeIf(b -> enemy.hit(b));
+        }
+        enemies.removeIf(e -> e.isDead());
     }
     public void render(float delta){
         update(delta);
@@ -65,7 +72,6 @@ public class GameScreen extends ScreenAdapter{
         soldier.draw(game.batch, weapon, firing);
         for(Bullet bullet : bullets){
             bullet.draw(game.batch, bulletTexture);
-            bullet.update(delta);
         }
         for(Enemy enemy : enemies){
             enemy.draw(game.batch);

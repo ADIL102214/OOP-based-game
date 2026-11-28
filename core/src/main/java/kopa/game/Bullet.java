@@ -17,6 +17,15 @@ public class Bullet {
         velocityX = speed * (float) Math.cos(Math.toRadians(angle));
         velocityY = speed * (float) Math.sin(Math.toRadians(angle));
     }
+
+    float getX(){
+        return x;
+    }
+
+    float getY(){
+        return y;
+    }
+
     void update(float delta){
         x += velocityX * delta;
         y += velocityY * delta;

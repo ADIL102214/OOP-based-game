@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
 
 public class Enemy {
     private Texture walkSheet;
@@ -35,6 +36,24 @@ public class Enemy {
     void update(float delta){
         stateTime += delta;
         this.x -= speed*delta-0.2f;
+    }
+
+    void takeDamage(float amount) {
+        health -= amount;
+    }
+
+    boolean isDead() {
+        return health <= 0;
+    }
+
+    boolean hit(Bullet bullet) {
+        Rectangle enemyRect = new Rectangle(x, y, width, height);
+        Rectangle bulletRect = new Rectangle(bullet.getX(), bullet.getY(), 10, 10);
+        if (enemyRect.overlaps(bulletRect)) {
+            takeDamage(40);
+            return true;
+        }
+        return false;
     }
 
     void draw(SpriteBatch batch){
