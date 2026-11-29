@@ -17,6 +17,7 @@ public class GameScreen extends ScreenAdapter{
     private Texture background;
     private Soldier soldier;
     private Weapon weapon;
+    private Barricade barricade;
 
     float fireTimer = 0;
     static float FIRE_DURATION = 0.1f;
@@ -25,7 +26,6 @@ public class GameScreen extends ScreenAdapter{
     ArrayList<Bullet> bullets = new ArrayList<>();
 
     ArrayList<Enemy> enemies = new ArrayList<>();
-    Texture barricadeTexture;
 
     public GameScreen(KOPA game){
         this.game = game;
@@ -33,8 +33,7 @@ public class GameScreen extends ScreenAdapter{
         soldier = new Soldier();
         weapon = new AssaultRifle();
         bulletTexture = new Texture(Gdx.files.internal("bullet.png"));
-        barricadeTexture = new Texture(Gdx.files.internal("barricade.png"));
-        barricadeTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        barricade = new Barricade(220, 120, 252-100, 126, 250);
     }
 
     public void update(float delta){
@@ -59,7 +58,7 @@ public class GameScreen extends ScreenAdapter{
             enemies.add(new Tier1(1300, MathUtils.random(10, 90)));
         }
         for(Enemy enemy : enemies){
-            enemy.update(delta);
+            enemy.update(delta, barricade);
         }
         for(Enemy enemy : enemies){
             bullets.removeIf(b -> enemy.hit(b));
@@ -71,8 +70,7 @@ public class GameScreen extends ScreenAdapter{
         ScreenUtils.clear(0, 0, 0, 1);
         game.batch.begin();
         game.batch.draw(background, 0, 0, 1280, 720);
-        game.batch.draw(barricadeTexture, 220, 15, 120, 63, 240, 126, 2, 2, 65,
-            0, 0, barricadeTexture.getWidth(), barricadeTexture.getHeight(), false, false);
+        barricade.draw(game.batch);
         boolean firing = fireTimer > 0;
         soldier.draw(game.batch, weapon, firing);
         for(Bullet bullet : bullets){
@@ -91,6 +89,5 @@ public class GameScreen extends ScreenAdapter{
         for(Enemy enemy : enemies){
             enemy.dispose();
         }
-        barricadeTexture.dispose();
     }
 }

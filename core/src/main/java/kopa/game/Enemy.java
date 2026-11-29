@@ -15,6 +15,7 @@ public class Enemy {
     private Texture attackSheet;
     private Animation<TextureRegion> attackAnimation;
     boolean attacking;
+    private float damage;
 
     private float x;
     private float y;
@@ -23,13 +24,14 @@ public class Enemy {
     private float speed;
     private float health;
 
-    Enemy(float x, float y, float width, float height, float speed, float health, String walkFile, int walkFrames, String attackFile, int attackFrames){
+    Enemy(float x, float y, float width, float height, float speed, float health, String walkFile, int walkFrames, String attackFile, int attackFrames, float damage){
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.speed = speed;
         this.health = health;
+        this.damage = damage;
 
         walkSheet = new Texture(Gdx.files.internal(walkFile));
         walkSheet.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
@@ -42,12 +44,14 @@ public class Enemy {
         attackAnimation = new Animation<>(0.1f, attackFrame[0]);
     }
 
-    void update(float delta){
+    void update(float delta, Barricade barricade){
         stateTime += delta;
-        if(x <= 360){
+        if(x <= 300){
             attacking = true;
         }
-        if(!attacking) {
+        if(attacking) {
+            barricade.takeDamage(damage*delta);
+        }else{
             this.x -= speed * delta - 0.2f;
         }
     }
@@ -72,6 +76,11 @@ public class Enemy {
             return true;
         }
         return false;
+    }
+
+    boolean hit(Barricade barricade) {
+        Rectangle enemyRect = new Rectangle(x, y, width*0.65f, height);
+        return enemyRect.overlaps(barricade.getRect());
     }
 
     void draw(SpriteBatch batch){
