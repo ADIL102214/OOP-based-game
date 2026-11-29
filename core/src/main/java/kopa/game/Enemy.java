@@ -12,6 +12,10 @@ public class Enemy {
     private Animation<TextureRegion> walkAnimation;
     private float stateTime = 0;
 
+    private Texture attackSheet;
+    private Animation<TextureRegion> attackAnimation;
+    boolean attacking;
+
     private float x;
     private float y;
     private float width;
@@ -19,7 +23,7 @@ public class Enemy {
     private float speed;
     private float health;
 
-    Enemy(float x, float y, float width, float height, float speed, float health, String walkFile, int walkFrames){
+    Enemy(float x, float y, float width, float height, float speed, float health, String walkFile, int walkFrames, String attackFile, int attackFrames){
         this.x = x;
         this.y = y;
         this.width = width;
@@ -31,11 +35,21 @@ public class Enemy {
         walkSheet.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         TextureRegion[][] walkFrame = TextureRegion.split(walkSheet, walkSheet.getWidth()/walkFrames, walkSheet.getHeight());
         walkAnimation = new Animation<>(0.2f, walkFrame[0]);
+
+        attackSheet = new Texture(Gdx.files.internal(attackFile));
+        attackSheet.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        TextureRegion[][] attackFrame = TextureRegion.split(attackSheet, attackSheet.getWidth() / attackFrames, attackSheet.getHeight());
+        attackAnimation = new Animation<>(0.1f, attackFrame[0]);
     }
 
     void update(float delta){
         stateTime += delta;
-        this.x -= speed*delta-0.2f;
+        if(x <= 360){
+            attacking = true;
+        }
+        if(!attacking) {
+            this.x -= speed * delta - 0.2f;
+        }
     }
 
     void takeDamage(float amount) {
@@ -61,12 +75,18 @@ public class Enemy {
     }
 
     void draw(SpriteBatch batch){
-        TextureRegion frame = walkAnimation.getKeyFrame(stateTime, true);
+        TextureRegion frame;
+        if(attacking){
+            frame = attackAnimation.getKeyFrame(stateTime, true);
+        }else{
+            frame = walkAnimation.getKeyFrame(stateTime, true);
+        }
         batch.draw(frame, x, y, width, height);
     }
 
     void dispose(){
         walkSheet.dispose();
+        attackSheet.dispose();
     }
 
 }

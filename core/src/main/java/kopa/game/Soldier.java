@@ -29,14 +29,14 @@ public class Soldier {
 
     void draw(SpriteBatch batch, Weapon weapon, boolean firing){
         if(weapon.isReloading()){
-            weapon.drawReload(batch, 100, 40);
+            weapon.drawReload(batch, 50, 40);
             return;
         }
-        batch.draw(legs, 100, 40, 200, 200);
+        batch.draw(legs, 50, 40, 200, 200);
         if(firing){
-            batch.draw(weapon.getUpperFire(), 100, 40, 64, 74, 200, 200, 1, 1, aimAngle, 0, 0, weapon.getUpperFire().getWidth(), weapon.getUpperFire().getHeight(), false, false);
+            batch.draw(weapon.getUpperFire(), 50, 40, 64, 74, 200, 200, 1, 1, aimAngle, 0, 0, weapon.getUpperFire().getWidth(), weapon.getUpperFire().getHeight(), false, false);
         }else{
-            batch.draw(weapon.getUpper(), 100, 40, 64, 74, 200, 200, 1, 1, aimAngle, 0, 0, weapon.getUpper().getWidth(), weapon.getUpper().getHeight(), false, false);
+            batch.draw(weapon.getUpper(), 50, 40, 64, 74, 200, 200, 1, 1, aimAngle, 0, 0, weapon.getUpper().getWidth(), weapon.getUpper().getHeight(), false, false);
         }
     }
     public void dispose(){

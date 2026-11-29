@@ -25,6 +25,7 @@ public class GameScreen extends ScreenAdapter{
     ArrayList<Bullet> bullets = new ArrayList<>();
 
     ArrayList<Enemy> enemies = new ArrayList<>();
+    Texture barricadeTexture;
 
     public GameScreen(KOPA game){
         this.game = game;
@@ -32,6 +33,8 @@ public class GameScreen extends ScreenAdapter{
         soldier = new Soldier();
         weapon = new AssaultRifle();
         bulletTexture = new Texture(Gdx.files.internal("bullet.png"));
+        barricadeTexture = new Texture(Gdx.files.internal("barricade.png"));
+        barricadeTexture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
     }
 
     public void update(float delta){
@@ -68,6 +71,8 @@ public class GameScreen extends ScreenAdapter{
         ScreenUtils.clear(0, 0, 0, 1);
         game.batch.begin();
         game.batch.draw(background, 0, 0, 1280, 720);
+        game.batch.draw(barricadeTexture, 220, 15, 120, 63, 240, 126, 2, 2, 65,
+            0, 0, barricadeTexture.getWidth(), barricadeTexture.getHeight(), false, false);
         boolean firing = fireTimer > 0;
         soldier.draw(game.batch, weapon, firing);
         for(Bullet bullet : bullets){
@@ -86,5 +91,6 @@ public class GameScreen extends ScreenAdapter{
         for(Enemy enemy : enemies){
             enemy.dispose();
         }
+        barricadeTexture.dispose();
     }
 }
