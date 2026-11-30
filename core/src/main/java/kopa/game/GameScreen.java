@@ -32,6 +32,8 @@ public class GameScreen extends ScreenAdapter{
     private BitmapFont font;
     private Texture panel;
 
+    private Sound noBullet;
+
     public GameScreen(KOPA game){
         this.game = game;
         background = new Texture(Gdx.files.internal("background_lvl_1.jpg"));
@@ -48,10 +50,16 @@ public class GameScreen extends ScreenAdapter{
         pixmap.fill();
         panel = new Texture(pixmap);
         pixmap.dispose();
+
+        noBullet = Gdx.audio.newSound(Gdx.files.internal("empty_magazine.mp3"));
     }
 
     public void update(float delta){
         weapon.update(delta);
+        if(Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !weapon.notEmpty()){
+            long id3 = noBullet.play(2f);
+            noBullet.setPitch(id3, 0.8f);
+        }
         if(Gdx.input.isButtonPressed(Input.Buttons.LEFT) && fireTimer <= -FIRE_DURATION && weapon.notEmpty()){
             fireTimer = FIRE_DURATION ;
             bullets.add(weapon.createBullet(164, 114, soldier.getAimAngle()));

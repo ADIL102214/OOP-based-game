@@ -24,6 +24,8 @@ public abstract class Weapon {
 
     private Texture icon;
 
+    private Sound reloadSound;
+
     Weapon(String upperFile, String upperFireFile, String soundFile, float pitch, int magazineSize, int total, float reloadDuration, String reloadFile, String iconFile){
         upper = new Texture(Gdx.files.internal(upperFile));
         upper.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
@@ -45,6 +47,8 @@ public abstract class Weapon {
 
         icon = new Texture(Gdx.files.internal(iconFile));
         icon.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+
+        reloadSound = Gdx.audio.newSound(Gdx.files.internal("reload_sound.mp3"));
     }
 
     Texture getUpper(){
@@ -73,6 +77,8 @@ public abstract class Weapon {
         this.total--;
         if(magazine == 0 && total > 0){
             reloadTimer = reloadDuration;
+            long id2 = reloadSound.play(1f);
+            reloadSound.setPitch(id2, 0.9f);
         }
     }
 
@@ -109,5 +115,6 @@ public abstract class Weapon {
         upperFire.dispose();
         reloadSheet.dispose();
         icon.dispose();
+        reloadSound.dispose();
     }
 }
