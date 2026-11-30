@@ -22,7 +22,9 @@ public abstract class Weapon {
     private Texture reloadSheet;
     private Animation<TextureRegion> reloadAnimation;
 
-    Weapon(String upperFile, String upperFireFile, String soundFile, float pitch, int magazineSize, int total, float reloadDuration, String reloadFile){
+    private Texture icon;
+
+    Weapon(String upperFile, String upperFireFile, String soundFile, float pitch, int magazineSize, int total, float reloadDuration, String reloadFile, String iconFile){
         upper = new Texture(Gdx.files.internal(upperFile));
         upper.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
 
@@ -40,6 +42,9 @@ public abstract class Weapon {
         reloadSheet.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         TextureRegion[][] frames = TextureRegion.split(reloadSheet, reloadSheet.getWidth()/6, reloadSheet.getHeight());
         reloadAnimation = new Animation<>(reloadDuration / 5.1f, frames[0]);
+
+        icon = new Texture(Gdx.files.internal(iconFile));
+        icon.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
     }
 
     Texture getUpper(){
@@ -48,6 +53,16 @@ public abstract class Weapon {
 
     Texture getUpperFire(){
         return upperFire;
+    }
+
+    int getMagazine(){
+        return magazine;
+    }
+    int getTotal(){
+        return total;
+    }
+    Texture getIcon(){
+        return icon;
     }
 
     void shoot(){
@@ -93,5 +108,6 @@ public abstract class Weapon {
         upper.dispose();
         upperFire.dispose();
         reloadSheet.dispose();
+        icon.dispose();
     }
 }

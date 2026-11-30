@@ -5,7 +5,9 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -27,6 +29,9 @@ public class GameScreen extends ScreenAdapter{
 
     ArrayList<Enemy> enemies = new ArrayList<>();
 
+    private BitmapFont font;
+    private Texture panel;
+
     public GameScreen(KOPA game){
         this.game = game;
         background = new Texture(Gdx.files.internal("background_lvl_1.jpg"));
@@ -34,6 +39,15 @@ public class GameScreen extends ScreenAdapter{
         weapon = new AssaultRifle();
         bulletTexture = new Texture(Gdx.files.internal("bullet.png"));
         barricade = new Barricade(220, 120, 252-100, 126, 250);
+
+        font = new BitmapFont();
+        font.getData().setScale(1f);
+
+        Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+        pixmap.setColor(1, 1, 1, 1);
+        pixmap.fill();
+        panel = new Texture(pixmap);
+        pixmap.dispose();
     }
 
     public void update(float delta){
@@ -79,6 +93,12 @@ public class GameScreen extends ScreenAdapter{
         for(Enemy enemy : enemies){
             enemy.draw(game.batch);
         }
+        game.batch.setColor(0, 0, 0, 0.2f);
+        game.batch.draw(panel, 10+10, 590, 150, 85);
+        game.batch.setColor(1, 1, 1, 1);
+        font.draw(game.batch, "M4A1", 62+10, 628+35);
+        game.batch.draw(weapon.getIcon(), 40+10, 610, 91, 45);
+        font.draw(game.batch, weapon.getMagazine() + "/" + weapon.getTotal(), 58+12, 610);
         game.batch.end();
     }
     public void dispose() {
