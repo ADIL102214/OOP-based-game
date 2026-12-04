@@ -69,16 +69,21 @@ public abstract class Weapon {
         return icon;
     }
 
+    void startReload(){
+        if(isReloading() || magazine == magazineSize || total == 0){
+            return;
+        }
+        reloadTimer = reloadDuration;
+        long id2 = reloadSound.play(1f);
+        reloadSound.setPitch(id2, 0.9f);
+    }
+
     void shoot(){
         long id = sound.play(1.0f);
         sound.setPitch(id, pitch);
-
         this.magazine--;
-        this.total--;
-        if(magazine == 0 && total > 0){
-            reloadTimer = reloadDuration;
-            long id2 = reloadSound.play(1f);
-            reloadSound.setPitch(id2, 0.9f);
+        if(magazine == 0){
+            startReload();
         }
     }
 
@@ -97,7 +102,10 @@ public abstract class Weapon {
         if(reloadTimer > 0){
             reloadTimer -= delta;
             if(reloadTimer <= 0){
-                magazine = Math.min(magazineSize, total);
+                int needed = magazineSize - magazine;
+                int bullets = Math.min(needed, total);
+                magazine += bullets;
+                total -= bullets;
             }
         }
     }

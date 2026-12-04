@@ -87,6 +87,9 @@ public class GameScreen extends ScreenAdapter{
         if(Gdx.input.isKeyPressed(Input.Keys.S) || Gdx.input.isKeyPressed(Input.Keys.D)){
             soldier.aimDown(delta);
         }
+        if(Gdx.input.isKeyJustPressed(Input.Keys.R)){
+            weapon.startReload();
+        }
         spawnTimer += delta;
         if(spawnTimer >= spawnDelay){
             if(tier1_counter < 5){
