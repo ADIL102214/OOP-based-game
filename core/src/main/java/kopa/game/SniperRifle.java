@@ -1,0 +1,10 @@
+package kopa.game;
+
+public class SniperRifle extends Weapon{
+    public SniperRifle(){
+        super("upper_sniper.png", "firing_upper_sniper.png","m4.mp3", 3, 7, 14, 2f, "reload_sheet_sniper.png", "icon_sniper.png");
+    }
+    Bullet createBullet(float x, float y, float angle){
+        return new Bullet(x, y, angle, 2000);
+    }
+}
