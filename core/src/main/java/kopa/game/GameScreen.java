@@ -34,6 +34,9 @@ public class GameScreen extends ScreenAdapter{
 
     private Sound noBullet;
 
+    float spawnTimer = 0;
+    float spawnDelay = 3f;
+
     public GameScreen(KOPA game){
         this.game = game;
         background = new Texture(Gdx.files.internal("background_lvl_1.jpg"));
@@ -76,8 +79,11 @@ public class GameScreen extends ScreenAdapter{
         if(Gdx.input.isKeyPressed(Input.Keys.S) || Gdx.input.isKeyPressed(Input.Keys.D)){
             soldier.aimDown(delta);
         }
-        if(Gdx.input.isKeyJustPressed(Input.Keys.E)){
+        spawnTimer += delta;
+        if(spawnTimer >= spawnDelay){
             enemies.add(new Tier1(1300, MathUtils.random(10, 90)));
+            spawnTimer = 0;
+            spawnDelay = 2f;
         }
         for(Enemy enemy : enemies){
             enemy.update(delta, barricade);
