@@ -1,6 +1,5 @@
 package kopa.game;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.ScreenAdapter;
@@ -10,7 +9,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.gdx.utils.viewport.FitViewport;
 
 import java.util.ArrayList;
 
@@ -18,7 +16,10 @@ public class GameScreen extends ScreenAdapter{
     private KOPA game;
     private Texture background;
     private Soldier soldier;
-    private Weapon weapon;
+
+    private ArrayList<Weapon> weapons = new ArrayList<>();
+    private int currentWeapon = 0;
+
     private Barricade barricade;
 
     float fireTimer = 0;
@@ -45,11 +46,14 @@ public class GameScreen extends ScreenAdapter{
     boolean isPhase2 = false;
     boolean isPhase3 = false;
 
+    float messageTimer = 0;
+    static float MESSAGE_DURATION = 3f;
+
     public GameScreen(KOPA game){
         this.game = game;
         background = new Texture(Gdx.files.internal("background_lvl_1.jpg"));
         soldier = new Soldier();
-        weapon = new AssaultRifle();
+        weapons.add(new AssaultRifle());
         bulletTexture = new Texture(Gdx.files.internal("bullet.png"));
         barricade = new Barricade(220, 120, 252-100, 126, 600);
 
@@ -66,6 +70,7 @@ public class GameScreen extends ScreenAdapter{
     }
 
     public void update(float delta){
+        Weapon weapon = weapons.get(currentWeapon);
         weapon.update(delta);
         if(Gdx.input.isButtonJustPressed(Input.Buttons.LEFT) && !weapon.notEmpty()){
             long id3 = noBullet.play(2f);
@@ -90,6 +95,15 @@ public class GameScreen extends ScreenAdapter{
         if(Gdx.input.isKeyJustPressed(Input.Keys.R)){
             weapon.startReload();
         }
+        if(Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)){
+            currentWeapon = 0;
+        }
+        if(Gdx.input.isKeyJustPressed(Input.Keys.NUM_2) && weapons.size() >= 2){
+            currentWeapon = 1;
+        }
+        if(Gdx.input.isKeyJustPressed(Input.Keys.NUM_3) && weapons.size() >= 3){
+            currentWeapon = 2;
+        }
         spawnTimer += delta;
         if(spawnTimer >= spawnDelay){
             if(tier1_counter < 5){
@@ -98,7 +112,11 @@ public class GameScreen extends ScreenAdapter{
                 tier1_counter++;
             }
             else if(tier1_counter < 8 || tier2_counter < 1){
-                isPhase2 = true;
+                if(!isPhase2) {
+                    isPhase2 = true;
+                    weapons.add(new SMG());
+                    messageTimer = MESSAGE_DURATION;
+                }
                 if(tier1_counter < 8){
                     enemies.add(new Tier1(1300, MathUtils.random(0, 150)));
                     tier1_counter++;
@@ -109,7 +127,11 @@ public class GameScreen extends ScreenAdapter{
                 }
             }
             else if(tier2_counter < 4 || tier3_counter < 1){
-                isPhase3 = true;
+                if(!isPhase3) {
+                    isPhase3 = true;
+                    weapons.add(new SniperRifle());
+                    messageTimer = MESSAGE_DURATION;
+                }
                 if(tier2_counter < 4){
                     enemies.add(new Tier2(1300, MathUtils.random(0, 150)));
                     tier2_counter++;
@@ -120,6 +142,9 @@ public class GameScreen extends ScreenAdapter{
                 }
             }
             spawnTimer = 0;
+        }
+        if(messageTimer > 0){
+            messageTimer -= delta;
         }
         for(Enemy enemy : enemies){
             enemy.update(delta, barricade);
@@ -136,7 +161,7 @@ public class GameScreen extends ScreenAdapter{
         game.batch.draw(background, 0, 0, 1280, 720);
         barricade.draw(game.batch);
         boolean firing = fireTimer > 0;
-        soldier.draw(game.batch, weapon, firing);
+        soldier.draw(game.batch, weapons.get(currentWeapon), firing);
         for(Bullet bullet : bullets){
             bullet.draw(game.batch, bulletTexture);
         }
@@ -146,15 +171,21 @@ public class GameScreen extends ScreenAdapter{
         game.batch.setColor(0, 0, 0, 0.2f);
         game.batch.draw(panel, 10+10, 590, 150, 85);
         game.batch.setColor(1, 1, 1, 1);
-        font.draw(game.batch, "M4A1", 62+10, 628+35);
+        Weapon weapon = weapons.get(currentWeapon);
+        font.draw(game.batch, weapon.getName(), 62+10, 628+35);
         game.batch.draw(weapon.getIcon(), 40+10, 610, 91, 45);
         font.draw(game.batch, weapon.getMagazine() + "/" + weapon.getTotal(), 58+12, 610);
+        if(messageTimer > 0){
+            font.draw(game.batch, "New weapon is available!", 20, 570);
+        }
         game.batch.end();
     }
     public void dispose() {
         background.dispose();
         soldier.dispose();
-        weapon.dispose();
+        for(Weapon weapon : weapons){
+            weapon.dispose();
+        }
         bulletTexture.dispose();
         for(Enemy enemy : enemies){
             enemy.dispose();

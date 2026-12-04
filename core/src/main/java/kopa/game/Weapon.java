@@ -50,6 +50,7 @@ public abstract class Weapon {
 
         reloadSound = Gdx.audio.newSound(Gdx.files.internal("reload_sound.mp3"));
     }
+    abstract String getName();
 
     Texture getUpper(){
         return upper;
