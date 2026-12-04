@@ -37,13 +37,21 @@ public class GameScreen extends ScreenAdapter{
     float spawnTimer = 0;
     float spawnDelay = 3f;
 
+    int tier1_counter = 0;
+    int tier2_counter = 0;
+    int tier3_counter = 0;
+
+    boolean isPhase1 = false;
+    boolean isPhase2 = false;
+    boolean isPhase3 = false;
+
     public GameScreen(KOPA game){
         this.game = game;
         background = new Texture(Gdx.files.internal("background_lvl_1.jpg"));
         soldier = new Soldier();
         weapon = new AssaultRifle();
         bulletTexture = new Texture(Gdx.files.internal("bullet.png"));
-        barricade = new Barricade(220, 120, 252-100, 126, 250);
+        barricade = new Barricade(220, 120, 252-100, 126, 600);
 
         font = new BitmapFont();
         font.getData().setScale(1f);
@@ -81,9 +89,34 @@ public class GameScreen extends ScreenAdapter{
         }
         spawnTimer += delta;
         if(spawnTimer >= spawnDelay){
-            enemies.add(new Tier1(1300, MathUtils.random(10, 90)));
+            if(tier1_counter < 5){
+                isPhase1 = true;
+                enemies.add(new Tier1(1300, MathUtils.random(0, 150)));
+                tier1_counter++;
+            }
+            else if(tier1_counter < 8 || tier2_counter < 1){
+                isPhase2 = true;
+                if(tier1_counter < 8){
+                    enemies.add(new Tier1(1300, MathUtils.random(0, 150)));
+                    tier1_counter++;
+                }
+                else if(tier2_counter < 1){
+                    enemies.add(new Tier2(1300, MathUtils.random(0, 150)));
+                    tier2_counter++;
+                }
+            }
+            else if(tier2_counter < 4 || tier3_counter < 1){
+                isPhase3 = true;
+                if(tier2_counter < 4){
+                    enemies.add(new Tier2(1300, MathUtils.random(0, 150)));
+                    tier2_counter++;
+                }
+                else if(tier3_counter < 1){
+                    enemies.add(new Tier3(1300, MathUtils.random(0, 150)));
+                    tier3_counter++;
+                }
+            }
             spawnTimer = 0;
-            spawnDelay = 2f;
         }
         for(Enemy enemy : enemies){
             enemy.update(delta, barricade);
