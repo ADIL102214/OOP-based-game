@@ -22,32 +22,32 @@ public class GameScreen extends ScreenAdapter{
 
     private Barricade barricade;
 
-    float fireTimer = 0;
-    static float FIRE_DURATION = 0.1f;
+    private float fireTimer = 0;
+    private static float FIRE_DURATION = 0.1f;
 
-    Texture bulletTexture;
-    ArrayList<Bullet> bullets = new ArrayList<>();
+    private Texture bulletTexture;
+    private ArrayList<Bullet> bullets = new ArrayList<>();
 
-    ArrayList<Enemy> enemies = new ArrayList<>();
+    private ArrayList<Enemy> enemies = new ArrayList<>();
 
     private BitmapFont font;
     private Texture panel;
 
     private Sound noBullet;
 
-    float spawnTimer = 0;
-    float spawnDelay = 3f;
+    private float spawnTimer = 0;
+    private float spawnDelay = 3f;
 
-    int tier1_counter = 0;
-    int tier2_counter = 0;
-    int tier3_counter = 0;
+    private int tier1_counter = 0;
+    private int tier2_counter = 0;
+    private int tier3_counter = 0;
 
-    boolean isPhase1 = false;
-    boolean isPhase2 = false;
-    boolean isPhase3 = false;
+    private boolean isPhase1 = false;
+    private boolean isPhase2 = false;
+    private boolean isPhase3 = false;
 
-    float messageTimer = 0;
-    static float MESSAGE_DURATION = 3f;
+    private float messageTimer = 0;
+    private static float MESSAGE_DURATION = 3f;
 
     public GameScreen(KOPA game){
         this.game = game;
