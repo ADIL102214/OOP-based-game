@@ -38,9 +38,9 @@ public class GameScreen extends ScreenAdapter{
     private float spawnTimer = 0;
     private float spawnDelay = 3f;
 
-    private int tier1_counter = 0;
-    private int tier2_counter = 0;
-    private int tier3_counter = 0;
+    private int tier1Counter = 0;
+    private int tier2Counter = 0;
+    private int tier3Counter = 0;
 
     private boolean isPhase1 = false;
     private boolean isPhase2 = false;
@@ -106,39 +106,39 @@ public class GameScreen extends ScreenAdapter{
         }
         spawnTimer += delta;
         if(spawnTimer >= spawnDelay){
-            if(tier1_counter < 5){
+            if(tier1Counter < 5){
                 isPhase1 = true;
                 enemies.add(new Tier1(1300, MathUtils.random(0, 150)));
-                tier1_counter++;
+                tier1Counter++;
             }
-            else if(tier1_counter < 8 || tier2_counter < 1){
+            else if(tier1Counter < 8 || tier2Counter < 1){
                 if(!isPhase2) {
                     isPhase2 = true;
                     weapons.add(new SMG());
                     messageTimer = MESSAGE_DURATION;
                 }
-                if(tier1_counter < 8){
+                if(tier1Counter < 8){
                     enemies.add(new Tier1(1300, MathUtils.random(0, 150)));
-                    tier1_counter++;
+                    tier1Counter++;
                 }
-                else if(tier2_counter < 1){
+                else if(tier2Counter < 1){
                     enemies.add(new Tier2(1300, MathUtils.random(0, 150)));
-                    tier2_counter++;
+                    tier2Counter++;
                 }
             }
-            else if(tier2_counter < 4 || tier3_counter < 1){
+            else if(tier2Counter < 4 || tier3Counter < 1){
                 if(!isPhase3) {
                     isPhase3 = true;
                     weapons.add(new SniperRifle());
                     messageTimer = MESSAGE_DURATION;
                 }
-                if(tier2_counter < 4){
+                if(tier2Counter < 4){
                     enemies.add(new Tier2(1300, MathUtils.random(0, 150)));
-                    tier2_counter++;
+                    tier2Counter++;
                 }
-                else if(tier3_counter < 1){
+                else if(tier3Counter < 1){
                     enemies.add(new Tier3(1300, MathUtils.random(0, 150)));
-                    tier3_counter++;
+                    tier3Counter++;
                 }
             }
             spawnTimer = 0;
@@ -155,7 +155,6 @@ public class GameScreen extends ScreenAdapter{
         enemies.removeIf(e -> e.isDead());
         if(barricade.isDestroyed()){
             game.setScreen(new GameOverScreen(game));
-            dispose();
         }
     }
     public void render(float delta){
@@ -198,5 +197,8 @@ public class GameScreen extends ScreenAdapter{
         for(Enemy enemy : enemies){
             enemy.dispose();
         }
+        font.dispose();
+        panel.dispose();
+        noBullet.dispose();
     }
 }
