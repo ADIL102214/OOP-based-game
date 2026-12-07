@@ -2,12 +2,16 @@ package kopa.game;
 
 public class SniperRifle extends Weapon{
     public SniperRifle(){
-        super("upper_sniper.png", "firing_upper_sniper.png","m4.mp3", 3, 7, 14, 2f, "reload_sheet_sniper.png", "icon_sniper.png");
+        super("upper_sniper.png", "firing_upper_sniper.png","m4.mp3", 2, 7, 14, 2f, "reload_sheet_sniper.png", "icon_sniper.png");
     }
     String getName(){
         return "M7000";
     }
     Bullet createBullet(float x, float y, float angle){
-        return new Bullet(x, y, angle, 2000);
+        return new Bullet(x, y, angle, 120, 3500);
     }
+    float getFireDelay(){
+        return 0.7f;
+    }
+
 }

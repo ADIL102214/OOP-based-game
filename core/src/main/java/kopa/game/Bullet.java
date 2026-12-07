@@ -10,12 +10,19 @@ public class Bullet {
     private float velocityY;
     private float angle;
 
-    Bullet(float x, float y, float angle, float speed){
+    private float damage;
+
+    Bullet(float x, float y, float angle, float damage, float speed){
         this.x = x;
         this.y = y;
         this.angle = angle;
+        this.damage = damage;
         velocityX = speed * (float) Math.cos(Math.toRadians(angle));
         velocityY = speed * (float) Math.sin(Math.toRadians(angle));
+    }
+
+    float getDamage(){
+        return damage;
     }
 
     float getX(){

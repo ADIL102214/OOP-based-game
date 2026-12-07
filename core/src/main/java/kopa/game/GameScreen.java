@@ -76,7 +76,7 @@ public class GameScreen extends ScreenAdapter{
             long id3 = noBullet.play(2f);
             noBullet.setPitch(id3, 0.8f);
         }
-        if(Gdx.input.isButtonPressed(Input.Buttons.LEFT) && fireTimer <= -FIRE_DURATION && weapon.notEmpty()){
+        if(Gdx.input.isButtonPressed(Input.Buttons.LEFT) && fireTimer <= -Math.max(FIRE_DURATION, weapon.getFireDelay()) && weapon.notEmpty()){
             fireTimer = FIRE_DURATION ;
             bullets.add(weapon.createBullet(164, 114, soldier.getAimAngle()));
             weapon.shoot();

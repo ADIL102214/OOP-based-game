@@ -12,7 +12,7 @@ public abstract class Weapon {
     private Texture upperFire;
     private Sound sound;
 
-    float pitch;
+    private float pitch;
 
     private int magazine;
     private int magazineSize;
@@ -97,6 +97,10 @@ public abstract class Weapon {
 
     boolean isReloading(){
         return reloadTimer > 0;
+    }
+
+    float getFireDelay(){
+        return 0;
     }
 
     void update(float delta){

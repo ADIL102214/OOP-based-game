@@ -41,7 +41,7 @@ public class Enemy {
         attackSheet = new Texture(Gdx.files.internal(attackFile));
         attackSheet.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         TextureRegion[][] attackFrame = TextureRegion.split(attackSheet, attackSheet.getWidth() / attackFrames, attackSheet.getHeight());
-        attackAnimation = new Animation<>(0.1f, attackFrame[0]);
+        attackAnimation = new Animation<>(0.17f, attackFrame[0]);
     }
 
     void update(float delta, Barricade barricade){
@@ -65,13 +65,13 @@ public class Enemy {
     }
 
     boolean hit(Bullet bullet) {
-        Rectangle enemyRect = new Rectangle(x, y, width*0.65f, height);
+        Rectangle enemyRect = new Rectangle(x + width*0.2f, y, width*0.6f, height);
         Rectangle bulletRect = new Rectangle(bullet.getX(), bullet.getY(), 10, 10);
         if (enemyRect.overlaps(bulletRect)) {
             if (bullet.getY() > y + height*0.7f) {
-                takeDamage(60);
+                takeDamage(bullet.getDamage()*2f);
             }else{
-                takeDamage(40);
+                takeDamage(bullet.getDamage());
             }
             return true;
         }
