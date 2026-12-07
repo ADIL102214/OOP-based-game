@@ -153,9 +153,17 @@ public class GameScreen extends ScreenAdapter{
             bullets.removeIf(b -> enemy.hit(b));
         }
         enemies.removeIf(e -> e.isDead());
+        if(barricade.isDestroyed()){
+            game.setScreen(new GameOverScreen(game));
+            dispose();
+        }
     }
     public void render(float delta){
         update(delta);
+        if(game.getScreen() != this){
+            dispose();
+            return;
+        }
         ScreenUtils.clear(0, 0, 0, 1);
         game.batch.begin();
         game.batch.draw(background, 0, 0, 1280, 720);
