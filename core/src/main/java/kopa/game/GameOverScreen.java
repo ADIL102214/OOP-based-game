@@ -49,13 +49,13 @@ public class GameOverScreen extends ScreenAdapter {
         // Outlined title: dark fill, white border
         p.size = 140;
         p.color = new Color(0.1f, 0.1f, 0.1f, 1f);
-        p.borderColor = Color.WHITE;
+        p.borderColor = Color.RED;
         p.borderWidth = 3;
         titleFont = generator.generateFont(p);
 
         // Options: white fill, black border
         p.size = 52;
-        p.color = Color.WHITE;
+        p.color = Color.YELLOW;
         p.borderColor = Color.BLACK;
         p.borderWidth = 2;
         optionFont = generator.generateFont(p);

@@ -55,7 +55,7 @@ public class GameScreen extends ScreenAdapter{
         soldier = new Soldier();
         weapons.add(new AssaultRifle());
         bulletTexture = new Texture(Gdx.files.internal("bullet.png"));
-        barricade = new Barricade(220, 120, 252-100, 126, 600);
+        barricade = new Barricade(220, 120, 252-100, 126, 1600);
 
         font = new BitmapFont();
         font.getData().setScale(1f);
@@ -106,33 +106,33 @@ public class GameScreen extends ScreenAdapter{
         }
         spawnTimer += delta;
         if(spawnTimer >= spawnDelay){
-            if(tier1Counter < 5){
+            if(tier1Counter < 7){
                 isPhase1 = true;
                 enemies.add(new Tier1(1300, MathUtils.random(0, 150)));
                 tier1Counter++;
             }
-            else if(tier1Counter < 8 || tier2Counter < 1){
+            else if(tier1Counter < 13 || tier2Counter < 6){
                 if(!isPhase2) {
                     isPhase2 = true;
                     weapons.add(new SMG());
                     messageTimer = MESSAGE_DURATION;
                 }
-                if(tier1Counter < 8){
+                if(tier1Counter < 13){
                     enemies.add(new Tier1(1300, MathUtils.random(0, 150)));
                     tier1Counter++;
                 }
-                else if(tier2Counter < 1){
+                else if(tier2Counter < 6){
                     enemies.add(new Tier2(1300, MathUtils.random(0, 150)));
                     tier2Counter++;
                 }
             }
-            else if(tier2Counter < 4 || tier3Counter < 1){
+            else if(tier2Counter < 12 || tier3Counter < 1){
                 if(!isPhase3) {
                     isPhase3 = true;
                     weapons.add(new SniperRifle());
                     messageTimer = MESSAGE_DURATION;
                 }
-                if(tier2Counter < 4){
+                if(tier2Counter < 12){
                     enemies.add(new Tier2(1300, MathUtils.random(0, 150)));
                     tier2Counter++;
                 }

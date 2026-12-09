@@ -14,7 +14,7 @@ public class Enemy {
 
     private Texture attackSheet;
     private Animation<TextureRegion> attackAnimation;
-    boolean attacking;
+    private boolean attacking;
     private float damage;
 
     private float x;
@@ -65,8 +65,8 @@ public class Enemy {
     }
 
     boolean hit(Bullet bullet) {
-        Rectangle enemyRect = new Rectangle(x + width*0.2f, y, width*0.6f, height);
-        Rectangle bulletRect = new Rectangle(bullet.getX(), bullet.getY(), 10, 10);
+        Rectangle enemyRect = new Rectangle(x + width*0.2f, y, width*0.6f, height*0.6f);
+        Rectangle bulletRect = new Rectangle(bullet.getX()+110, bullet.getY(), 1, 1);
         if (enemyRect.overlaps(bulletRect)) {
             if (bullet.getY() > y + height*0.7f) {
                 takeDamage(bullet.getDamage()*2f);

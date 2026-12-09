@@ -43,6 +43,7 @@ public class MenuScreen extends ScreenAdapter {
         FreeTypeFontGenerator.FreeTypeFontParameter p = new FreeTypeFontGenerator.FreeTypeFontParameter();
         p.minFilter = Texture.TextureFilter.Linear;
         p.magFilter = Texture.TextureFilter.Linear;
+        p.color = Color.YELLOW;
         p.borderColor = Color.BLACK;
 
         p.size = 150;

@@ -8,6 +8,6 @@ public class SMG extends Weapon{
         return "UMP";
     }
     Bullet createBullet(float x, float y, float angle){
-        return new Bullet(x, y, angle, 2000);
+        return new Bullet(x, y, angle, 20,2000);
     }
 }

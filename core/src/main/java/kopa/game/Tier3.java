@@ -11,6 +11,6 @@ public class Tier3 extends Enemy{
     }
 
     Tier3(float x, float y, int random){
-        super(x, y, 216, 213, 30, 600, walkSheets[random], 6, attackSheets[random], 5, 30);
+        super(x, y, 216, 213, 30, 2000, walkSheets[random], 6, attackSheets[random], 5, 60);
     }
 }

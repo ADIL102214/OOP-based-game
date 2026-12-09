@@ -2,7 +2,7 @@ package kopa.game;
 
 public class SniperRifle extends Weapon{
     public SniperRifle(){
-        super("upper_sniper.png", "firing_upper_sniper.png","m4.mp3", 2, 7, 14, 2f, "reload_sheet_sniper.png", "icon_sniper.png");
+        super("upper_sniper.png", "firing_upper_sniper.png","m4.mp3", 2, 5, 15, 2.5f, "reload_sheet_sniper.png", "icon_sniper.png");
     }
     String getName(){
         return "M7000";
